@@ -20,10 +20,17 @@ To resolve these issues the V8 engine enables **asynchronous** functions through
 
 ## The Event Loop
 
-## Javascript Callback Pattern
+The Event Loop is the link between the Callback Queue and the Call Stack. When and only when the Call Stack is completely empty it will move a queued callback function onto the Call Stack. If the Call Stack continues to be empty after the resolution of that callback function it will move another callback onto the stack. If not, the Event Loop will again wait for the Call Stack to empty before moving another callback function onto the stack.
 
-## Defining an Error First Callback
+## Javascript Callback Pattern and Defining an Error First Callback
 
+In NodeJS all asynchronous functions will are handled as **error-first** callbacks. This simply means that the callback structure is:
+
+    callback(err,result) => {}
+
+where the first parameter is always reserved for the case of an error and the second represents a successful response.
+
+(Further writing to come)
 ## Javascript Promise Pattern (promises)
 
 ## File System I/O
